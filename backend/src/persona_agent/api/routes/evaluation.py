@@ -6,17 +6,15 @@ runs in the background, listing past runs, and comparing methods.
 
 from __future__ import annotations
 
-import asyncio
 import json
 import logging
-from datetime import datetime
 
 from fastapi import APIRouter, BackgroundTasks, HTTPException
 from pydantic import BaseModel
 
 from persona_agent.api.deps import get_evaluation_runner
 from persona_agent.database import get_db
-from persona_agent.evaluation.data_loader import download_task, load_task_data
+from persona_agent.evaluation.data_loader import download_task
 from persona_agent.evaluation.tasks import TASK_CONFIGS
 
 logger = logging.getLogger(__name__)

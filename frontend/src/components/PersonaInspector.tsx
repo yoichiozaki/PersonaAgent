@@ -5,11 +5,8 @@ import {
   fetchMemory,
   runAlignment,
   fetchAlignProgress,
-  type PersonaData,
   type PersonaVersion,
-  type MemoryData,
   type AlignmentResult,
-  type AlignProgress,
 } from "../api";
 import {
   RefreshCw,
@@ -24,13 +21,6 @@ import {
 interface Props {
   userId: string;
 }
-
-const STEP_LABELS: Record<string, string> = {
-  simulate: "シミュレーション中…",
-  loss: "ロス計算中…",
-  gradient: "勾配計算中…",
-  rewrite: "ペルソナ書き換え中…",
-};
 
 export default function PersonaInspector({ userId }: Props) {
   const queryClient = useQueryClient();

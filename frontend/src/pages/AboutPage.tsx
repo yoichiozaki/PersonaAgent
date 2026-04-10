@@ -7,7 +7,6 @@ import {
   Cpu,
   BookOpen,
   GitCompare,
-  Search,
   Lightbulb,
   Zap,
 } from "lucide-react";
@@ -19,49 +18,6 @@ function Example({ children }: { children: React.ReactNode }) {
         <Lightbulb size={14} className="mt-0.5 flex-shrink-0 text-blue-600" />
         <div>{children}</div>
       </div>
-    </div>
-  );
-}
-
-function BenchmarkCard({
-  name,
-  venue,
-  description,
-  metrics,
-  url,
-  highlight,
-}: {
-  name: string;
-  venue: string;
-  description: string;
-  metrics?: string;
-  url: string;
-  highlight?: boolean;
-}) {
-  return (
-    <div
-      className={`rounded-lg p-3 text-xs ${highlight ? "bg-teal-50 border border-teal-200" : "bg-gray-50"}`}
-    >
-      <div className="flex items-center gap-2 mb-1">
-        <span className="font-bold text-gray-800">{name}</span>
-        <span className="text-gray-400">{venue}</span>
-        {highlight && (
-          <span className="text-[10px] bg-teal-200 text-teal-800 px-1.5 py-0.5 rounded">
-            本プロジェクトで使用
-          </span>
-        )}
-      </div>
-      <p className="text-gray-600 mb-1">{description}</p>
-      {metrics && <div className="text-gray-400 mb-1">指標: {metrics}</div>}
-      <a
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-blue-600 hover:underline inline-flex items-center gap-1"
-      >
-        <BookOpen size={10} />
-        論文 / リンク
-      </a>
     </div>
   );
 }

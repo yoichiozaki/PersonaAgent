@@ -8,7 +8,6 @@ automatically based on ``task_type``.
 from __future__ import annotations
 
 import re
-from collections import Counter
 
 
 def accuracy(predictions: list[str], golds: list[str]) -> float:

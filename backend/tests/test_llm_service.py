@@ -6,7 +6,7 @@ import pytest
 
 pytest.importorskip("agent_framework", reason="agent-framework not installed")
 
-from persona_agent.config import LLMProvider, Settings
+from persona_agent.config import LLMProvider
 
 
 def test_create_chat_service_invalid_provider(monkeypatch):

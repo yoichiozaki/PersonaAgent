@@ -7,9 +7,7 @@ from pydantic import ValidationError
 
 from persona_agent.models import (
     ChatRequest,
-    ChatResponse,
     Episode,
-    EvalPrediction,
     EvalResult,
     EvalSample,
     PersonaVersion,

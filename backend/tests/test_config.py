@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 
 from persona_agent.config import AuthMethod, LLMProvider, Settings
 

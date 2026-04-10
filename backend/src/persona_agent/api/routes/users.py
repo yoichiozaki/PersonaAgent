@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 
 from persona_agent.api.deps import get_memory_manager, get_persona_agent, get_persona_manager
 from persona_agent.database import get_db
-from persona_agent.models import UserInfo, UserPersona
+from persona_agent.models import UserInfo
 
 router = APIRouter()
 

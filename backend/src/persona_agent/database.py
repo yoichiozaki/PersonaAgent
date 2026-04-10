@@ -7,7 +7,6 @@ created lazily on first ``init_db()`` call (idempotent via
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import aiosqlite
