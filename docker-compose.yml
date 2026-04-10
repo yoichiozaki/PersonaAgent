@@ -1,0 +1,33 @@
+# docker compose up — runs backend + frontend without Dev Container.
+# For development, use the Dev Container instead (VS Code "Reopen in Container").
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    command: >
+      sh -c "cd /workspaces/PersonaAgent/backend &&
+             pip install -e '.[dev]' &&
+             uvicorn persona_agent.api.main:app --host 0.0.0.0 --port 8000 --reload"
+    working_dir: /workspaces/PersonaAgent
+    volumes:
+      - .:/workspaces/PersonaAgent
+      - ${HOME}/.azure:/home/vscode/.azure:ro
+    ports:
+      - "8000:8000"
+    env_file:
+      - backend/.env
+    environment:
+      - PYTHONPATH=/workspaces/PersonaAgent/backend/src
+
+  frontend:
+    image: node:20-slim
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    working_dir: /workspaces/PersonaAgent/frontend
+    volumes:
+      - ./frontend:/workspaces/PersonaAgent/frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend

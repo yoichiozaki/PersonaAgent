@@ -1,0 +1,43 @@
+{
+  "name": "PersonaAgent Dev",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "moby": false
+    },
+    "ghcr.io/devcontainers/features/azure-cli:1": {}
+  },
+  "forwardPorts": [8000, 5173],
+  "postCreateCommand": "cd /workspaces/PersonaAgent/backend && pip install -e '.[dev]' && sudo chown -R vscode:vscode /workspaces/PersonaAgent/frontend /workspaces/PersonaAgent/backend/data && cd /workspaces/PersonaAgent/frontend && npm install",
+  "postStartCommand": "echo '\\n✅ Dev Container ready!\\n  Backend:  cd backend && uvicorn persona_agent.api.main:app --reload\\n  Frontend: cd frontend && npm run dev\\n'",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "ms-azuretools.vscode-docker"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.testing.pytestEnabled": true,
+        "python.testing.pytestArgs": ["backend/tests"],
+        "editor.formatOnSave": true,
+        "[python]": {
+          "editor.defaultFormatter": "ms-python.python"
+        },
+        "[typescriptreact]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        }
+      }
+    }
+  },
+  "containerEnv": {
+    "PYTHONPATH": "/workspaces/PersonaAgent/backend/src"
+  }
+}

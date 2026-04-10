@@ -1,0 +1,41 @@
+[project]
+name = "persona-agent"
+version = "0.1.0"
+description = "PersonaAgent: Test-time personalized LLM agent framework"
+requires-python = ">=3.12"
+dependencies = [
+    "agent-framework>=1.0.0",
+    "agent-framework-openai>=1.0.0",
+    "agent-framework-ollama>=1.0.0b260409",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "aiosqlite>=0.21.0",
+    "numpy>=2.0.0",
+    "azure-identity>=1.21.0",
+    "httpx>=0.28.0",
+    "websockets>=14.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.9.0",
+]
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
