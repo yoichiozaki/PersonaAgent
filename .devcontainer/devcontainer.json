@@ -8,7 +8,8 @@
     "ghcr.io/devcontainers/features/docker-in-docker:2": {
       "moby": false
     },
-    "ghcr.io/devcontainers/features/azure-cli:1": {}
+    "ghcr.io/devcontainers/features/azure-cli:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
   },
   "forwardPorts": [8000, 5173],
   "postCreateCommand": "cd /workspaces/PersonaAgent/backend && pip install -e '.[dev]' && sudo chown -R vscode:vscode /workspaces/PersonaAgent/frontend /workspaces/PersonaAgent/backend/data && cd /workspaces/PersonaAgent/frontend && npm install",
